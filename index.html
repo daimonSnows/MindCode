@@ -1,0 +1,77 @@
+<!doctype html><html lang="pt-BR"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>MindCode Cloud</title>
+<link rel="manifest" href="/manifest.webmanifest"/><link rel="stylesheet" href="/styles.css"/>
+</head><body>
+<header><strong>MindCode Cloud</strong> — instalável, com login e sincronização.</header>
+
+<main id="app" style="display:none">
+  <div class="card">
+    <div class="head">
+      <div><strong>Ferramentas</strong></div>
+      <div>
+        <button class="btn sec" id="installBtn" style="display:none">Instalar</button>
+        <button class="btn sec" id="logoutBtn">Sair</button>
+      </div>
+    </div>
+    <div class="body muted">PWA — se o botão <em>Instalar</em> não aparecer, seu navegador não suporta instalação direta. No iPhone use: Compartilhar → “Adicionar à tela de início”.</div>
+  </div>
+
+  <div class="card">
+    <div class="head">
+      <strong>Calendário</strong>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button class="btn sec" id="prevMonth">◀</button>
+        <div id="calTitle" class="muted"></div>
+        <button class="btn sec" id="nextMonth">▶</button>
+        <select id="calCat" style="margin-left:10px"><option value="">Todas as categorias</option></select>
+      </div>
+    </div>
+    <div class="body">
+      <div id="calendarGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px"></div>
+      <div id="calendarInfo" class="muted" style="margin-top:8px">Clique em um dia para filtrar abaixo.</div>
+    </div>
+  </div>
+
+  <div class="card"><div class="head"><strong>Notas</strong>
+    <div><input id="q" placeholder="Buscar...">
+    <select id="cat"><option value="">Todas as categorias</option></select></div></div>
+    <div class="body" id="list"></div></div>
+
+  <div class="card"><div class="head"><strong>Nova</strong>
+    <div><button class="btn sec" id="clear">Limpar</button><button class="btn" id="save">Salvar</button></div></div>
+    <div class="body">
+      <div class="grid"><div><label>Curso</label><input id="curso"></div><div><label>Tópico</label><input id="topico"></div></div>
+      <div class="grid"><div><label>Categoria</label><input id="catIn" placeholder="ex.: Aula, Prova, Projeto"></div><div><label>Linguagem</label><input id="ling"></div></div>
+      <div class="grid"><div><label>Módulo</label><input id="mod"></div><div></div></div>
+      <div class="grid"><div><label>Código</label><textarea id="codigo" style="min-height:120px"></textarea></div><div><label>Explicação</label><textarea id="exp" style="min-height:120px"></textarea></div></div>
+      <label>Comentários (Markdown)</label><textarea id="md"></textarea>
+      <div style="margin-top:8px">
+        <input id="file" type="file" accept=".txt,.md,.js,.ts,.py,.java,.cs,.json,.html,.css" style="display:none"><button class="btn sec" id="attach">+ Anexar arquivo</button>
+        <input id="imgs" type="file" accept="image/*" multiple style="display:none"><button class="btn sec" id="attachImg">+ Imagens</button>
+        <span id="imgInfo" class="muted"></span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<main id="auth" class="center">
+  <div class="card auth">
+    <div class="head"><strong>Entrar</strong><div><button class="btn sec" id="toSignup">Criar conta</button></div></div>
+    <div class="body">
+      <label>Usuário</label><input id="lUser"><label>Senha</label><input id="lPass" type="password">
+      <div style="margin-top:10px"><button class="btn" id="loginBtn">Entrar</button></div>
+      <p class="muted">As senhas são criptografadas (bcrypt) no servidor.</p>
+    </div>
+  </div>
+  <div class="card auth" id="signup" style="display:none">
+    <div class="head"><strong>Criar conta</strong></div>
+    <div class="body">
+      <label>Usuário</label><input id="sUser"><label>Senha (mín. 8)</label><input id="sPass" type="password">
+      <div style="margin-top:10px"><button class="btn" id="signupBtn">Cadastrar</button> <button class="btn sec" id="toLogin">Já tenho conta</button></div>
+    </div>
+  </div>
+</main>
+
+<script src="/app.js"></script>
+</body></html>
